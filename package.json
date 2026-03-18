@@ -1,0 +1,27 @@
+{
+  "name": "realtime-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Realtime Commerce — Checkout + Order Tracking (Express + Next.js 15 + React Native)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs'),path=require('path');const t=path.resolve('node_modules/expo'),s=path.resolve('apps/mobile/node_modules/expo');if(!fs.existsSync(t)&&fs.existsSync(s)){fs.symlinkSync(s,t,'dir');console.log('expo symlink created')}\" && npm run db:generate",
+    "db:generate": "npx prisma generate --schema=apps/api/prisma/schema.prisma",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:mobile": "npm run dev --workspace=apps/mobile",
+    "mobile:ios": "npm run ios --workspace=apps/mobile",
+    "mobile:android": "npm run android --workspace=apps/mobile",
+    "build:api": "npm run build --workspace=apps/api",
+    "build:web": "npm run build --workspace=apps/web",
+    "db:migrate": "npm run db:migrate --workspace=apps/api",
+    "db:seed": "npm run db:seed --workspace=apps/api",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

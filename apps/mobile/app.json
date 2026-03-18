@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Commerce Mobile",
+    "slug": "commerce-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "commerce",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.commerce.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A"
+      },
+      "package": "com.commerce.mobile"
+    },
+    "plugins": ["expo-router", "expo-secure-store"]
+  }
+}
